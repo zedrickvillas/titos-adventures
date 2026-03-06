@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title | default: site.title }} | {{ site.description }}</title>
+    <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="{{ '/' | relative_url }}" class="logo">
+                <img src="{{ '/assets/images/logo-horizontal.png' | relative_url }}" alt="Tito's Adventures Logo" style="height: 54px; width: auto;">
+            </a>
+            <ul class="nav-links">
+                <li><a href="{{ '/#home' | relative_url }}">Home</a></li>
+                <li><a href="{{ '/#adventures' | relative_url }}">Adventures</a></li>
+                <li><a href="{{ '/#features' | relative_url }}">About</a></li>
+                <li><a href="{{ '/#contact' | relative_url }}">Contact</a></li>
+            </ul>
+            <a href="{{ '/#adventures' | relative_url }}" class="btn btn-outline nav-cta">Join a Hike</a>
+            <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Drawer -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <a href="{{ '/' | relative_url }}" class="logo">
+                <img src="{{ '/assets/images/logo-icon.png' | relative_url }}" alt="Tito's Adventures" style="height: 50px; width: auto; border-radius: 50%;">
+            </a>
+            <button class="mobile-menu-close" id="mobile-close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="{{ '/#home' | relative_url }}">Home</a></li>
+            <li><a href="{{ '/#adventures' | relative_url }}">Adventures</a></li>
+            <li><a href="{{ '/#features' | relative_url }}">About</a></li>
+            <li><a href="{{ '/#contact' | relative_url }}">Contact</a></li>
+            <li style="margin-top: 2rem;"><a href="{{ '/#adventures' | relative_url }}" class="btn btn-primary btn-full">Join a Hike</a></li>
+        </ul>
+    </div>
+    <div class="mobile-menu-overlay" id="mobile-overlay"></div>
+
+    {{ content }}
+
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="{{ '/' | relative_url }}" class="logo">
+                        <img src="{{ '/assets/images/logo-icon.png' | relative_url }}" alt="Tito's Adventures Logo" style="height: 80px; width: auto; margin-bottom: 1rem; border-radius: 50%;">
+                    </a>
+                    <p>Inspiring humans to explore the beautiful trails of the Philippines, one hike at a time.</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/titosadventures" target="_blank"><i data-lucide="instagram"></i></a>
+                        <a href="#" target="_blank"><i data-lucide="twitter"></i></a>
+                        <a href="https://facebook.com/titosadventuresph" target="_blank"><i data-lucide="facebook"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="{{ '/#home' | relative_url }}">Home</a></li>
+                        <li><a href="{{ '/#adventures' | relative_url }}">Adventures</a></li>
+                        <li><a href="{{ '/#features' | relative_url }}">About</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get notified about new trails and early bird discounts.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary"><i data-lucide="arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Tito's Adventures. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ '/assets/js/script.js' | relative_url }}"></script>
+</body>
+</html>

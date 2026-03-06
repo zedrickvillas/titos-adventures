@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D8F3DC" />
+      <stop offset="100%" stop-color="#FAFAFA" />
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9F1C" />
+      <stop offset="100%" stop-color="#F88A00" />
+    </linearGradient>
+    <linearGradient id="mountGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A5D54" />
+      <stop offset="100%" stop-color="#2D6A4F" />
+    </linearGradient>
+    <linearGradient id="mountGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D6A4F" />
+      <stop offset="100%" stop-color="#1B4332" />
+    </linearGradient>
+    <linearGradient id="mountGradFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B4332" />
+      <stop offset="100%" stop-color="#081C15" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Sky -->
+  <rect width="1440" height="800" fill="url(#skyGrad)" />
+  
+  <!-- Sun -->
+  <circle cx="720" cy="300" r="150" fill="url(#sunGrad)" opacity="0.9" />
+
+  <!-- Back Mountains -->
+  <path d="M0,800 L0,500 L250,300 L500,550 L750,250 L1050,450 L1440,200 L1440,800 Z" fill="url(#mountGrad1)" opacity="0.6"/>
+  
+  <!-- Middle Mountains -->
+  <path d="M0,800 L0,600 L300,400 L650,650 L900,350 L1250,600 L1440,450 L1440,800 Z" fill="url(#mountGrad2)" opacity="0.8"/>
+  
+  <!-- Front Mountains / Hills -->
+  <path d="M0,800 L0,700 L400,500 L850,750 L1150,550 L1440,650 L1440,800 Z" fill="url(#mountGradFront)"/>
+</svg>

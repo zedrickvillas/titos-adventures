@@ -1,0 +1,126 @@
+---
+layout: default
+title: Home
+---
+
+<div class="mouse-follower" id="mouse-follower"></div>
+
+<header id="home" class="hero">
+    <div class="hero-bg">
+        <canvas id="hero-canvas"></canvas>
+        <div class="cloud-layer cloud-layer-1"></div>
+        <div class="cloud-layer cloud-layer-2"></div>
+        <div class="overlay"></div>
+    </div>
+    <div class="container hero-content">
+        <h1 class="hero-title reveal">Experience <span>The Philippines</span></h1>
+        <p class="hero-subtitle reveal delay-200">Curated hiking experiences and breathtaking drone shots in some of the most stunning landscapes in the country.</p>
+        <div class="hero-actions reveal delay-400">
+            <a href="#adventures" class="btn btn-primary">Discover Trails</a>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-num">50+</span>
+                    <span class="stat-label">Trails</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num">10k+</span>
+                    <span class="stat-label">Hikers</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="#adventures" class="scroll-indicator" aria-label="Scroll down">
+        <i data-lucide="chevron-down"></i>
+    </a>
+</header>
+
+<section id="adventures" class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <h2>Upcoming Adventures</h2>
+            <p>Choose your next escape. From lush forests to towering peaks, we have a trail for every level.</p>
+        </div>
+        
+        <div class="card-grid-wrapper reveal">
+            <button class="scroll-btn scroll-btn-left" id="scroll-prev" aria-label="Scroll left">
+                <i data-lucide="chevron-left"></i>
+            </button>
+            <div class="card-grid" id="adventure-grid">
+                {% for adventure in site.adventures %}
+                <div class="card reveal delay-{{ forloop.index0 | times: 100 }}">
+                    <div class="card-img-wrapper">
+                        <img src="{{ adventure.image | relative_url }}" class="card-img" alt="{{ adventure.title }}">
+                        <div class="card-tag difficulty-{{ adventure.difficulty | downcase }}">{{ adventure.difficulty }}</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span><i data-lucide="map-pin"></i> {{ adventure.location }}</span>
+                            <span><i data-lucide="calendar"></i> {{ adventure.date | date: "%B %d" }}</span>
+                        </div>
+                        <h3 class="card-title">{{ adventure.title }}</h3>
+                        <p class="card-desc">{{ adventure.summary }}</p>
+                        <hr class="card-divider">
+                        <div class="card-footer">
+                            <div class="hike-stats">
+                                <span><i data-lucide="footprints"></i> {{ adventure.distance }} km</span>
+                                <span><i data-lucide="mountain"></i> {{ adventure.elevation }} m</span>
+                            </div>
+                            <span class="price">₱{{ adventure.price }}</span>
+                        </div>
+                        <a href="{{ adventure.url | relative_url }}" class="btn btn-full btn-secondary">View Details</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <button class="scroll-btn scroll-btn-right" id="scroll-next" aria-label="Scroll right">
+                <i data-lucide="chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="section section-dark">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-text reveal">
+                <h2>Why Hike With Tito's?</h2>
+                <p>We don't just organize hikes; we capture unforgettable experiences. Our local guides ensure your safety, and our drone operators guarantee you go home with cinematic memories.</p>
+                <ul class="feature-list">
+                    <li class="reveal delay-100 reveal-left">
+                        <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+                        <div>
+                            <h4>Expert Guides</h4>
+                            <p>Wilderness First Responder certified guides.</p>
+                        </div>
+                    </li>
+                    <li class="reveal delay-200 reveal-left">
+                        <div class="feature-icon"><i data-lucide="users"></i></div>
+                        <div>
+                            <h4>Small Groups</h4>
+                            <p>Intimate groups for a better wilderness experience.</p>
+                        </div>
+                    </li>
+                    <li class="reveal delay-300 reveal-left">
+                        <div class="feature-icon"><i data-lucide="coffee"></i></div>
+                        <div>
+                            <h4>Premium Amenities</h4>
+                            <p>Gourmet trail snacks and top-tier gear rentals included.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="feature-image-container reveal reveal-right delay-200">
+                <img src="{{ '/assets/images/feature-bg.svg' | relative_url }}" alt="Hiker silhouette on summit" class="feature-hero-img">
+                <div class="glass-float reveal delay-500">
+                    <div class="flex-row">
+                        <div class="avatar"><i data-lucide="star"></i></div>
+                        <div>
+                            <p class="quote">"The best hiking experience I've ever had."</p>
+                            <span class="author">- Sarah J.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

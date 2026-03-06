@@ -1,0 +1,10 @@
+title: Tito's Adventures
+description: Premier Hiking Experiences in the Philippines
+url: ""
+baseurl: ""
+future: true
+
+collections:
+  adventures:
+    output: true
+    permalink: /adventures/:name/

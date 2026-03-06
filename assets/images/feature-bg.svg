@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9F1C" />
+      <stop offset="100%" stop-color="#D8F3DC" />
+    </linearGradient>
+    <linearGradient id="mountGrad1_2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A5D54" />
+      <stop offset="100%" stop-color="#2D6A4F" />
+    </linearGradient>
+    <linearGradient id="mountGrad2_2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D6A4F" />
+      <stop offset="100%" stop-color="#1B4332" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1000" height="1200" fill="url(#skyGrad2)" />
+
+  <!-- Back Mountains -->
+  <path d="M0,1200 L0,500 L250,200 L550,600 L800,300 L1000,500 L1000,1200 Z" fill="url(#mountGrad1_2)" opacity="0.7"/>
+
+  <!-- Mid Mountains -->
+  <path d="M0,1200 L0,700 L300,450 L600,800 L850,550 L1000,750 L1000,1200 Z" fill="url(#mountGrad2_2)" opacity="0.9"/>
+
+  <!-- Front Base -->
+  <path d="M0,1200 L0,900 L400,700 L750,1050 L1000,850 L1000,1200 Z" fill="#081C15"/>
+
+  <!-- Simple Hiker Silhouette -->
+  <path d="M400,690 L405,670 L400,660 L405,650 L410,660 L410,670 L415,690 L425,700 L425,705 L415,695 L410,710 L408,740 L400,740 L402,710 L395,735 L388,735 L395,705 L390,695 L390,690 Z" fill="#FF9F1C"/>
+</svg>

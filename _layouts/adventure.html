@@ -1,0 +1,51 @@
+---
+layout: default
+---
+
+<header class="adventure-hero">
+    <div class="hero-bg">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+        <div class="overlay" style="background: linear-gradient(to bottom, rgba(8, 28, 21, 0.9) 0%, rgba(8, 28, 21, 0.2) 40%, rgba(8, 28, 21, 0.9) 100%);"></div>
+    </div>
+    <div class="container">
+        <div style="max-width: 800px; margin-bottom: 1.5rem;">
+            <h1 class="hero-title" style="margin-bottom: 0.5rem; font-size: 3.2rem;">{{ page.title }}</h1>
+            <div class="card-meta" style="color: rgba(255, 255, 255, 0.9); justify-content: flex-start; gap: 1.5rem; font-size: 0.9rem;">
+                <span><i data-lucide="map-pin" style="width: 16px;"></i> {{ page.location }}</span>
+                <span><i data-lucide="calendar" style="width: 16px;"></i> {{ page.date | date: "%B %d, %Y" }}</span>
+                <span class="card-tag difficulty-{{ page.difficulty | downcase }}" style="padding: 0.2rem 0.6rem; font-size: 0.7rem;">{{ page.difficulty }}</span>
+            </div>
+        </div>
+
+        <div class="glass-pill-stats">
+            <div class="stat-group">
+                <span class="stat-item"><i data-lucide="footprints" style="color: var(--clr-accent); width: 14px;"></i> {{ page.distance }} km</span>
+                <span class="stat-item"><i data-lucide="mountain" style="color: var(--clr-accent); width: 14px;"></i> {{ page.elevation }} m</span>
+            </div>
+            <div class="action-group">
+                <span class="action-price">₱{{ page.price }}</span>
+                <button class="btn" style="background: var(--clr-accent); color: white; border: none; padding: 0.6rem 1.4rem; font-weight: 600; font-size: 0.8rem; border-radius: 50px; cursor: pointer;">Book Now</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container" style="max-width: 800px;">
+
+        <div class="content-body" style="font-size: 1.1rem; line-height: 1.8;">
+            <h2>About This Adventure</h2>
+            {{ content }}
+
+            <h2 style="margin-top: 3rem;">What's Included</h2>
+            <ul class="feature-list" style="margin-top: 1.5rem;">
+                {% for item in page.included %}
+                <li>
+                    <div class="feature-icon" style="width: 32px; height: 32px;"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
+                    <div><p style="margin: 0; color: var(--clr-text);">{{ item }}</p></div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
